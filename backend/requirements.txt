@@ -1,0 +1,7 @@
+sqlglot==30.41.0
+pyodbc==5.5.0
+fastmcp==4.2.10
+fastmcp-events==4.2.10
+uvicorn==0.58.0
+pydantic==2.14.4
+mcp==2.4.0

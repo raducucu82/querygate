@@ -1,0 +1,1 @@
+"""Headless QueryGate query core."""

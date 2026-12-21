@@ -1,0 +1,17 @@
+/.venv/
+/.tools/
+.zig-cache/
+zig-out/
+zig-pkg/
+/dist/
+/packaging/build/
+# Local development artifacts kept out of the public repository.
+/.opencode/
+/opencode.json
+/spikes/
+/docs/superpowers/
+
+/backend/tests/fixture_config.json
+__pycache__/
+*.pyc
+.pytest_cache/
