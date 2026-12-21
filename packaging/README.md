@@ -12,8 +12,10 @@
   (`pyodbc`, `cryptography`, `websockets`, …), and package metadata.
 
 `dist\QueryGate-<version>-windows-x64.zip` (for example
-`dist\QueryGate-0.0.1-windows-x64.zip`) is a zip of that folder. The version comes
-from `desktop\VERSION`, which is also embedded in the desktop UI.
+`dist\QueryGate-0.0.2-windows-x64.zip`) is a zip of that folder. The version comes
+from `desktop\VERSION`, which is also embedded in the desktop UI and both EXEs'
+Windows version resources. `dist\SHA256SUMS.txt` lists the SHA-256 of that zip and
+of the two executables.
 
 Target layout: extract/copy the whole folder so `QueryGate.exe` stays beside
 `backend\` (the zip contains a top-level `QueryGate\` folder). Moving the exe alone
@@ -116,12 +118,27 @@ Prerequisites:
 - Zig toolchain at `.tools\zig\0.17.0\zig.exe` (the script sets the Zig cache
   directories itself).
 
-The script reads the app version from `desktop\VERSION`, freezes the sidecar
-(PyInstaller onedir + console), builds the desktop (`x86_64-windows-gnu`,
-ReleaseSafe), copies both into `dist\QueryGate\`, runs a leak guard (no
-`fixture_config.json`, no `tests` dir may ship), and writes the versioned zip.
-The version is embedded in the sidebar and **Settings → About**; keep
-`desktop\build.zig.zon`'s version in sync (covered by `app_version.zig` tests).
+The script reads the app version from `desktop\VERSION`, generates the backend
+PyInstaller version resource from `packaging\pyinstaller\version_info.tmpl.txt`,
+freezes the sidecar (PyInstaller onedir + console, `--noupx`, with
+`desktop\win\querygate.ico`), builds the desktop (`x86_64-windows-gnu`,
+ReleaseSafe, embedding `desktop\win\querygate.rc`: icon, manifest, and
+`VERSIONINFO`), copies both into `dist\QueryGate\`, verifies the metadata on both
+EXEs, runs a leak guard (no `fixture_config.json`, no `tests` dir may ship), and
+writes the versioned zip plus `dist\SHA256SUMS.txt`. The version is embedded in
+the sidebar and **Settings → About**; keep `desktop\build.zig.zon`'s version in
+sync (covered by `app_version.zig` tests).
+
+The executables are still unsigned: Windows SmartScreen may warn on first
+download, and metadata/icon resources do not replace code signing. Upload both
+EXEs individually to VirusTotal when checking a release; VirusTotal does not
+unpack this multi-file zip for scanning. Use `SHA256SUMS.txt` to verify the zip
+and the extracted executables:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\QueryGate-<version>-windows-x64.zip
+Get-Content .\SHA256SUMS.txt
+```
 
 ## How to verify
 
@@ -228,7 +245,8 @@ and vault.
 
 ## Not included / known limits
 
-- No MSI installer, no code signing, and only Windows x64 (no other OSes).
+- No MSI installer, no code signing, and only Windows x64 (no other OSes). Both
+  EXEs carry version metadata and the app icon; they remain unsigned.
 - SQL Server is the only supported database engine.
 - Activity history is in-memory per instance (clears on restart).
 - One saved connection is active at a time (switching selection stops MCP).

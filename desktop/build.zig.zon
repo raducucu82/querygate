@@ -1,6 +1,6 @@
 .{
     .name = .querygate_desktop,
-    .version = "0.0.1",
+    .version = "0.0.2",
     .fingerprint = 0xf4d676a8c1f6e249,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
@@ -9,5 +9,5 @@
             .hash = "nanoui-0.16.0-we0KMWrpgwDiw8oghJNj2vS6i2lD5kCNRR0K-KYKTbl3",
         },
     },
-    .paths = .{ "build.zig", "build.zig.zon", "main.zig", "app_version.zig", "VERSION", "backend_client.zig", "backend_client_test.zig", "connection_preview.zig", "connection_test.zig", "connection_store.zig", "connection_store_test.zig", "credential_vault.zig", "credential_vault_test.zig", "settings_store.zig", "settings_store_test.zig", "mcp_key.zig", "mcp_key_test.zig", "clipboard.zig", "json_highlight.zig", "json_highlight_test.zig", "json_display.zig", "json_display_test.zig", "activity_state.zig", "activity_state_test.zig" },
+    .paths = .{ "build.zig", "build.zig.zon", "main.zig", "app_version.zig", "VERSION", "win", "backend_client.zig", "backend_client_test.zig", "connection_preview.zig", "connection_test.zig", "connection_store.zig", "connection_store_test.zig", "credential_vault.zig", "credential_vault_test.zig", "settings_store.zig", "settings_store_test.zig", "mcp_key.zig", "mcp_key_test.zig", "clipboard.zig", "json_highlight.zig", "json_highlight_test.zig", "json_display.zig", "json_display_test.zig", "activity_state.zig", "activity_state_test.zig" },
 }

@@ -1328,6 +1328,7 @@ pub fn main(init: std.process.Init) !void {
     defer app.destroy();
     desktop.window = try app.newWindow(.{
         .title = "QueryGate",
+        .icon = @embedFile("win/querygate.ico"),
         .width = 1040,
         .height = 780,
         .min_width = 760,

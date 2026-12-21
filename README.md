@@ -2,6 +2,9 @@
 
 **A read-only SQL Server gateway for OpenCode.** QueryGate is a native Windows desktop app that gives OpenCode controlled, read-only access to SQL Server through a local MCP server.
 
+[![VirusTotal QueryGate.exe](https://badges.cssnr.com/vt/id/e3cc18b738c97379d90d2bc207cb72d0994170918601ad7355c9e39ea4934e7b)](https://www.virustotal.com/gui/file/e3cc18b738c97379d90d2bc207cb72d0994170918601ad7355c9e39ea4934e7b)
+[![VirusTotal querygate-backend.exe](https://badges.cssnr.com/vt/id/63e6dc4279245fafcc665e123458613ef60b27b62a99588ea1050d1946ff8e39)](https://www.virustotal.com/gui/file/63e6dc4279245fafcc665e123458613ef60b27b62a99588ea1050d1946ff8e39)
+
 ![QueryGate Overview](docs/screenshots/overview.png)
 
 *Overview while MCP is running with one connected client. The screenshot uses the synthetic test fixture; the OpenCode MCP config section is collapsed by default.*
@@ -24,15 +27,15 @@
 - A reachable **SQL Server** instance and a login with the read permissions you want to expose.
 - A SQL Server TLS certificate that chains to a certificate trusted by Windows for the current user or machine, including hostname verification. QueryGate keeps `TrustServerCertificate=no` and does not offer a TLS bypass.
 
-## Download and run (v0.0.1)
+## Download and run (v0.0.2)
 
-Download from the [v0.0.1 release](https://github.com/raducucu82/querygate/releases/tag/v0.0.1) or the [Releases page](https://github.com/raducucu82/querygate/releases). The release asset is **`QueryGate-0.0.1-windows-x64.zip`**.
+Download from the [v0.0.2 release](https://github.com/raducucu82/querygate/releases/tag/v0.0.2) or the [Releases page](https://github.com/raducucu82/querygate/releases). The release asset is **`QueryGate-0.0.2-windows-x64.zip`**; `SHA256SUMS.txt` lists the SHA-256 of the zip and both executables.
 
 1. Extract the whole zip. Keep the `QueryGate\` folder layout: `QueryGate.exe` must stay beside `backend\`.
 2. Run `QueryGate.exe`. The window title reaches **`QueryGate - Ready`** when the bundled backend is up.
 3. The version is shown in the sidebar and under **Settings → About**.
 
-The executable is currently **unsigned**, so Windows SmartScreen may show a warning for the downloaded zip or executable.
+The executables are currently **unsigned**, so Windows SmartScreen may show a warning for the downloaded zip or executable. Some antivirus engines may also flag fresh unsigned builds heuristically; the badges above link to the current VirusTotal reports for the two v0.0.2 executables.
 
 ## Quick start
 
@@ -72,7 +75,7 @@ The **MCP API key** is a local bearer credential for the loopback MCP endpoint. 
 - **Same-user processes are not isolated.** Windows Credential Manager/DPAPI protects stored passwords and the MCP key at rest from other Windows users and offline access, but not from code running as your Windows user. The OpenCode config intentionally contains the MCP API key. Do not treat the desktop app as a sandbox against hostile local processes.
 - **OpenCode permissions are defense in depth.** Use a dedicated OpenCode agent with deny-by-default tool permissions if you want to limit what the agent itself can do. Keep database credentials out of the agent environment and configuration.
 - **SQL previews contain submitted SQL.** The Activity page shows a bounded preview (256 UTF-8 bytes, with an ellipsis when truncated) of SQL sent to `query`, including rejected input, so literals in a query may be visible there. Previews stay in desktop memory only and are not persisted or sent through MCP Events.
-- **Scope of v0.0.1:** Windows x64 only, SQL Server only, one active saved connection, no installer or code signing, and in-memory activity history. Other database engines, full-access mode, and policy administration are not implemented yet.
+- **Scope of v0.0.2:** Windows x64 only, SQL Server only, one active saved connection, no installer or code signing, and in-memory activity history. Other database engines, full-access mode, and policy administration are not implemented yet.
 
 See [querygate-design.md](querygate-design.md) for the fuller architecture and threat-model discussion.
 
@@ -94,8 +97,9 @@ pwsh -NoProfile -File packaging\scripts\build-windows.ps1
 
 The build script installs PyInstaller into `.venv`, freezes the backend, builds the Zig desktop in `ReleaseSafe`, checks the bundle for fixture/test leaks, and writes:
 
-- `dist\QueryGate\QueryGate.exe` and its bundled backend
+- `dist\QueryGate\QueryGate.exe` and its bundled backend, with Windows version metadata and the app icon
 - `dist\QueryGate-<version>-windows-x64.zip`
+- `dist\SHA256SUMS.txt` with the SHA-256 of the zip and both executables
 
 The app version comes from [`desktop/VERSION`](desktop/VERSION). Keep `desktop/build.zig.zon` in sync; `desktop/app_version.zig` has a test that checks both files match.
 
